@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Year 12,000: see every date on the web in the Human Era</title>
-<meta name="description" content="A free, private browser extension that rewrites the years on every page into the Human Era. 2026 becomes 12026. For Chrome, Edge, Brave and Firefox.">
+<meta name="description" content="Free, private browser extension that shows every date on the web in the Human Era, the Holocene calendar: 2026 becomes 12026. Chrome, Edge, Brave, Firefox.">
 <link rel="canonical" href="https://year12000.c2r0b.ovh/">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="https://year12000.c2r0b.ovh/">
+<link rel="alternate" hreflang="x-default" href="https://year12000.c2r0b.ovh/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#F5F9FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08121A" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -14,36 +16,141 @@
 <meta name="application-name" content="Year 12,000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="img/icon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/icon-128.png">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Year 12,000">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://year12000.c2r0b.ovh/">
 <meta property="og:title" content="Year 12,000: 2026 becomes 12026">
-<meta property="og:description" content="A free, private browser extension that shows every date on the web in the Human Era.">
+<meta property="og:description" content="Free, private browser extension that shows every date on the web in the Human Era (Holocene calendar).">
 <meta property="og:image" content="https://year12000.c2r0b.ovh/og.png">
-<meta property="og:image:width" content="1400">
-<meta property="og:image:height" content="560">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Year 12,000: see every date on the web in the Human Era.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Year 12,000: 2026 becomes 12026">
-<meta name="twitter:description" content="A free, private browser extension that shows every date on the web in the Human Era.">
+<meta name="twitter:description" content="Free, private browser extension that shows every date on the web in the Human Era (Holocene calendar).">
 <meta name="twitter:image" content="https://year12000.c2r0b.ovh/og.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="twitter:image:alt" content="Year 12,000: see every date on the web in the Human Era.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preload" href="fonts/source-serif-4-latin-0d04bb72.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-3b51f6f1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "SoftwareApplication",
- "name": "Year 12,000",
- "applicationCategory": "BrowserApplication",
- "operatingSystem": "Chrome, Edge, Brave, Firefox",
- "description": "A browser extension that shows every date on the web in the Human Era: 2026 becomes 12026.",
- "url": "https://year12000.c2r0b.ovh/",
- "license": "https://opensource.org/license/0bsd",
- "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://year12000.c2r0b.ovh/#website",
+   "url": "https://year12000.c2r0b.ovh/",
+   "name": "Year 12,000",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://year12000.c2r0b.ovh/#webpage",
+   "url": "https://year12000.c2r0b.ovh/",
+   "name": "Year 12,000: see every date on the web in the Human Era",
+   "isPartOf": {
+    "@id": "https://year12000.c2r0b.ovh/#website"
+   },
+   "about": {
+    "@id": "https://year12000.c2r0b.ovh/#app"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://year12000.c2r0b.ovh/og.png",
+    "width": 1200,
+    "height": 630
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://year12000.c2r0b.ovh/#app",
+   "name": "Year 12,000",
+   "alternateName": [
+    "Year 12000",
+    "Human Era browser extension"
+   ],
+   "description": "A browser extension that shows every date on the web in the Human Era (Holocene calendar): 2026 becomes 12026. It runs on your device and makes no network requests.",
+   "url": "https://year12000.c2r0b.ovh/",
+   "image": "https://year12000.c2r0b.ovh/og.png",
+   "screenshot": "https://year12000.c2r0b.ovh/og.png",
+   "applicationCategory": "BrowserApplication",
+   "operatingSystem": "Chrome, Edge, Brave, Firefox",
+   "browserRequirements": "Requires Chrome, Edge or Brave (Chromium), or Firefox 140 or later",
+   "installUrl": "https://chromewebstore.google.com/detail/year-12000/hcdagjkaghgldadpocldjjkildikfnjh",
+   "isAccessibleForFree": true,
+   "license": "https://opensource.org/license/0bsd",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": [
+    "https://github.com/c2r0b/year-12000",
+    "https://chromewebstore.google.com/detail/year-12000/hcdagjkaghgldadpocldjjkildikfnjh",
+    "https://addons.mozilla.org/en-US/firefox/addon/year-12-000/"
+   ],
+   "featureList": [
+    "Converts years to the Human Era (adds 10,000)",
+    "Six languages: English, Italian, Spanish, French, German, Portuguese",
+    "No network requests, no tracking",
+    "Leaves quantities, prices and form fields untouched"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://year12000.c2r0b.ovh/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the Human Era?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Holocene calendar, proposed by Cesare Emiliani in 1993. It adds 10,000 years to the usual year number. Months and days stay the same."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It is open source under the BSD Zero Clause licence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it collect data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It makes no network requests and stores one setting: on or off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "It missed a year, or changed a number.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The rules would rather miss a year than rewrite a quantity. Report it on GitHub with a short snippet and it becomes a test."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it affiliated with Kurzgesagt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is a fan project and a tribute to their video “A New History for Humanity – The Human Era”. It is not endorsed by Kurzgesagt."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 </head>
@@ -116,11 +223,11 @@
         <div class="chrome">
           <div class="dots"><span></span><span></span><span></span></div>
           <div class="url">example.com/apollo-11</div>
-          <img class="ext" src="img/icon-32.png" alt="" width="22" height="22">
+          <img class="ext" src="img/icon-128.png" alt="" width="22" height="22">
         </div>
         <div class="page">
           <div class="kick">History</div>
-          <h3>Apollo 11 lands on the Moon</h3>
+          <div class="ttl">Apollo 11 lands on the Moon</div>
           <div class="meta">July 20, <span class="yr" data-ce="1969">1969</span> · 4 min read</div>
           <p>Neil Armstrong and Buzz Aldrin stepped onto the surface in <span class="yr" data-ce="1969">1969</span>, while <span class="keep">600 million people</span> watched at home.</p>
           <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div><div class="bar w4"></div>
@@ -139,7 +246,7 @@
 
       <div class="popup">
         <div class="row">
-          <span><img src="img/icon-32.png" alt="" width="20" height="20">Year 12,000</span>
+          <span><img src="img/icon-128.png" alt="" width="20" height="20">Year 12,000</span>
           <label class="switch"><span class="sr">Turn the extension on or off</span><input type="checkbox" id="stage-switch" role="switch" checked><i></i></label>
         </div>
         <p id="stage-status"><b>3</b> dates updated on this page</p>
@@ -206,7 +313,7 @@
     <ol class="steps">
       <li class="step">
         <div class="art">
-          <div class="toolbar"><span class="g"></span><span class="u"></span><img src="img/icon-32.png" alt="" width="28" height="28"></div>
+          <div class="toolbar"><span class="g"></span><span class="u"></span><img src="img/icon-128.png" alt="" width="28" height="28"></div>
         </div>
         <div class="txt"><span class="n">01 · INSTALL</span><h3>Add it to your browser</h3><p>One permission, to remember the switch.</p></div>
       </li>
@@ -223,7 +330,7 @@
       <li class="step">
         <div class="art">
           <div class="mini">
-            <div class="row"><span><img src="img/icon-32.png" alt="" width="20" height="20">Year 12,000</span><div class="sw"></div></div>
+            <div class="row"><span><img src="img/icon-128.png" alt="" width="20" height="20">Year 12,000</span><div class="sw"></div></div>
             <p><b>7</b> dates updated on this page</p>
           </div>
         </div>
@@ -356,6 +463,6 @@
   </div>
 </footer>
 
-<script src="site.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>
