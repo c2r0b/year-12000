@@ -14,6 +14,55 @@ function withContext(cases) {
   }
 }
 
+describe('dates split across elements', () => {
+  describe('convert the year that sits in this piece', () => {
+    withContext([
+      ['12/31/', '2014', '', '12014'],
+      ['31.12.', '2014', '', '12014'],
+      ['12-31-', '2014', '', '12014'],
+      ['', '2014', '-12-31', '12014'],
+      ['', '2014', '/12/31', '12014'],
+      ['', '2026', '年11月16日', '12026'],
+      ['the ', '1990', 's', '11990'],
+      ['Posted on 12/31/', '2014', ' at 10:30', '12014'],
+    ]);
+  });
+
+  describe('leave the other pieces alone', () => {
+    withContext([
+      ['12/', '31', '/2014', '31'],
+      ['', '12', '/31/2014', '12'],
+      ['2014-', '12', '-31', '12'],
+    ]);
+  });
+
+  describe('never change anything else', () => {
+    withContext([
+      ['', '2000', ' people', '2000'],
+      ['Room ', '2026', '', '2026'],
+      ['$', '1999', '', '1999'],
+      ['12/31/', '12014', '', '12014'],
+    ]);
+  });
+
+  test('a whole date in one piece is still counted once', () => {
+    assert.deepEqual(convert('12/31/2014', { before: 'on ', after: ' at 10' }), {
+      text: '12/31/12014',
+      count: 1,
+    });
+  });
+
+  test('a year is converted by its own piece only', () => {
+    // The same date seen from each of its three pieces: only one changes.
+    const results = [
+      convert('12', { before: '', after: '/31/2014' }),
+      convert('31', { before: '12/', after: '/2014' }),
+      convert('2014', { before: '12/31/', after: '' }),
+    ];
+    assert.deepEqual(results.map((r) => r.count), [0, 0, 1]);
+  });
+});
+
 describe('surrounding text', () => {
   describe('provides the evidence a lone piece lacks', () => {
     withContext([

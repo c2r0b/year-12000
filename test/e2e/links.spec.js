@@ -18,6 +18,9 @@ const EXPECTED = {
   'split-month': 'Published November 12026',
   'split-inner': 'November 12, 12026',
   'split-round': 'November 12, 12000',
+  'split-numeric': '12/31/12014',
+  'split-iso': '12014-12-31',
+  'split-decade': 'the 11990s',
 };
 
 test.describe('dates in links', () => {
@@ -31,13 +34,6 @@ test.describe('dates in links', () => {
       await expect(page.locator(`#${id}`)).toHaveText(text);
     });
   }
-
-  // Known gap: a numeric date whose parts sit in separate inline elements
-  // (<span>12</span>/<span>31</span>/<span>2014</span>) is not converted yet,
-  // unlike the same split for a date with a month name.
-  test.fixme('converts #split-numeric', async ({ page }) => {
-    await expect(page.locator('#split-numeric')).toHaveText('12/31/12014');
-  });
 
   test('never changes the address of a link', async ({ page }) => {
     await expect(page.locator('#us-slash')).toHaveAttribute('href', '/a/12/31/2014');

@@ -44,7 +44,7 @@
     return [...names].sort((a, b) => b.length - a.length);
   }
 
-  function buildDateRules(months) {
+  function buildDateRules(months, flags = 'giu') {
     const sources = [
       // 2026-11-16, 2026/11/16, 2026.11.16, 2026-11-16T10:00
       String.raw`(?<![${W}.\-/])(?<year>\d{4})(?=([-/.])${MONTH}\2${DAY}(?!\d))`,
@@ -68,7 +68,7 @@
       // mid-2026, pre-2020, post-1945
       String.raw`${WORD_START}(?<pre>${HYPHEN_PREFIX})(?<year>${BARE_YEAR})(?![${W}]|[.,:]\d|-\d)`,
     ];
-    return sources.map((source) => new RegExp(source, 'giu'));
+    return sources.map((source) => new RegExp(source, flags));
   }
 
   // ---------------------------------------------------------------------------
@@ -200,6 +200,32 @@
     return { text, count: accepted.length };
   }
 
+  // A date whose parts sit in different elements ("<span>12</span>/<span>31</span>/
+  // <span>2014</span>") is only complete in the text around the piece. The date
+  // rules run over before + text + after, and only a year that lies inside the
+  // piece itself is changed: each year belongs to exactly one piece, so no
+  // year is converted twice.
+  function convertAcrossPieces(text, options, contextRules) {
+    const before = options.before ?? '';
+    const full = before + text + (options.after ?? '');
+    if (full.length === text.length) return { text, count: 0 };
+    const low = before.length;
+    const high = low + text.length;
+
+    const found = new Map(); // start -> end
+    for (const rule of contextRules) {
+      for (const match of full.matchAll(rule)) {
+        const [start, end] = match.indices.groups.year;
+        if (start >= low && end <= high) found.set(start, end);
+      }
+    }
+    for (const [start, end] of [...found].sort((a, b) => b[0] - a[0])) {
+      const year = Number(full.slice(start, end));
+      text = text.slice(0, start - low) + String(year + 10000) + text.slice(end - low);
+    }
+    return { text, count: found.size };
+  }
+
   // ---------------------------------------------------------------------------
 
   // createConverter(locales, pageLanguage): `locales` choose the month names,
@@ -214,6 +240,7 @@
   function createConverter(locales = [], pageLanguage = '') {
     const months = monthNames(locales).join('|');
     const dateRules = buildDateRules(months);
+    const contextRules = buildDateRules(months, 'giud');
     const monthBefore = new RegExp(
       String.raw`${WORD_START}(?:${months})\.?,?\s+(?:${DAY_NAME}(?:\s?[-–]\s?${DAY_NAME})?[.,]?\s+)?(?:(?:de|del|di|of)\s+)?$`,
       'iu',
@@ -231,7 +258,9 @@
           return (groups.pre ?? '') + String(Number(groups.year) + 10000);
         });
       }
-      const bare = convertBareYears(text, options, language);
+      const across = convertAcrossPieces(text, options, contextRules);
+      count += across.count;
+      const bare = convertBareYears(across.text, options, language);
       return { text: bare.text, count: count + bare.count };
     };
   }
