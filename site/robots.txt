@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://year12000.c2r0b.ovh/sitemap.xml

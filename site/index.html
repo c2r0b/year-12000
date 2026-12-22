@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 12,000: see every date on the web in the Human Era</title>
+<meta name="description" content="A free, private browser extension that rewrites the years on every page into the Human Era. 2026 becomes 12026. For Chrome, Edge, Brave and Firefox.">
+<link rel="canonical" href="https://year12000.c2r0b.ovh/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F5F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08121A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script src="theme.js"></script>
+<meta name="application-name" content="Year 12,000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Year 12,000">
+<meta property="og:url" content="https://year12000.c2r0b.ovh/">
+<meta property="og:title" content="Year 12,000: 2026 becomes 12026">
+<meta property="og:description" content="A free, private browser extension that shows every date on the web in the Human Era.">
+<meta property="og:image" content="https://year12000.c2r0b.ovh/og.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Year 12,000: see every date on the web in the Human Era.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Year 12,000: 2026 becomes 12026">
+<meta name="twitter:description" content="A free, private browser extension that shows every date on the web in the Human Era.">
+<meta name="twitter:image" content="https://year12000.c2r0b.ovh/og.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" href="fonts/source-serif-4-latin-0d04bb72.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-3b51f6f1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Year 12,000",
+ "applicationCategory": "BrowserApplication",
+ "operatingSystem": "Chrome, Edge, Brave, Firefox",
+ "description": "A browser extension that shows every date on the web in the Human Era: 2026 becomes 12026.",
+ "url": "https://year12000.c2r0b.ovh/",
+ "license": "https://opensource.org/license/0bsd",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="M22.6 17A5 5 0 0 0 18 10h-1.3a8 8 0 0 0-7-6M5 5a8 8 0 0 0 4 15h9a5 5 0 0 0 1.7-.3M2 2l20 20"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-toggle" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="16" cy="12" r="3"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  </defs>
+</svg>
+
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/icon-128.png" alt="" width="34" height="34">Year 12,000</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nl hide-m" href="#why">Why</a>
+      <a class="nl hide-m" href="#how">How it works</a>
+      <a class="nl hide-m" href="#rules">Rules</a>
+      <a class="nl hide-m" href="#install">Install</a>
+      <a class="nl" href="#faq">FAQ</a>
+      <button class="themetoggle" id="theme" type="button" aria-label="Switch between light and dark">
+        <svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn small" href="https://github.com/c2r0b/year-12000">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap two">
+    <div>
+      <span class="pill"><b>FREE</b> Open source · No tracking</span>
+      <h1>See every date in the <span class="mark">Human Era.</span></h1>
+      <p class="lead">A browser extension that adds 10,000 years to every date you read. 2026 becomes 12026.</p>
+      <div class="cta">
+        <a class="store " href="https://chromewebstore.google.com/detail/year-12000/hcdagjkaghgldadpocldjjkildikfnjh" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span><small>Add to</small><b>Chrome</b></span></a>
+        <a class="store " href="https://addons.mozilla.org/en-US/firefox/addon/year-12-000/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span><small>Get for</small><b>Firefox</b></span></a>
+      </div>
+      <ul class="checks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Free</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No data collected</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Also on Edge and Brave</li>
+      </ul>
+    </div>
+
+    <div class="stage on" id="stage">
+      <div class="browser">
+        <div class="chrome">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="url">example.com/apollo-11</div>
+          <img class="ext" src="img/icon-32.png" alt="" width="22" height="22">
+        </div>
+        <div class="page">
+          <div class="kick">History</div>
+          <h3>Apollo 11 lands on the Moon</h3>
+          <div class="meta">July 20, <span class="yr" data-ce="1969">1969</span> · 4 min read</div>
+          <p>Neil Armstrong and Buzz Aldrin stepped onto the surface in <span class="yr" data-ce="1969">1969</span>, while <span class="keep">600 million people</span> watched at home.</p>
+          <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div><div class="bar w4"></div>
+          <div class="foot">© <span class="yr" data-ce="2026">2026</span> Example Press</div>
+        </div>
+      </div>
+
+      <div class="float f1">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
+        <div><b>July 20, 11969</b><small>Converted</small></div>
+      </div>
+      <div class="float no f2">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <div><b>600 million people</b><small>Left alone</small></div>
+      </div>
+
+      <div class="popup">
+        <div class="row">
+          <span><img src="img/icon-32.png" alt="" width="20" height="20">Year 12,000</span>
+          <label class="switch"><span class="sr">Turn the extension on or off</span><input type="checkbox" id="stage-switch" role="switch" checked><i></i></label>
+        </div>
+        <p id="stage-status"><b>3</b> dates updated on this page</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="stats">
+      <li class="stat"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></div><div><b>+10,000</b><span>years added</span></div></li>
+      <li class="stat"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-lang"/></svg></div><div><b>6</b><span>languages</span></div></li>
+      <li class="stat"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></div><div><b>99%</b><span>of years found</span></div></li>
+      <li class="stat"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cloudoff"/></svg></div><div><b>0</b><span>network requests</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap rv">
+    <p class="eyebrow">Why</p>
+    <h2>The old calendar shows the last 2,000 years.</h2>
+    <p class="sub">Year 1 of the Human Era sits where people first started building and settling. Nothing else changes.</p>
+    <div class="panel">
+      <div class="tl">
+        <svg viewBox="0 0 1000 200" role="img" aria-label="A timeline of the Human Era from year 0 to 12,026. The Common Era covers only the last 2,026 years.">
+          <!-- bar -->
+          <rect class="old" x="40" y="96" width="765" height="26" rx="13"/>
+          <rect class="newr" x="805" y="96" width="155" height="26" rx="13"/>
+          <rect class="newr" x="805" y="96" width="30" height="26"/>
+          <text class="t-c" x="400" y="114" text-anchor="middle">10,000 years the usual calendar leaves out</text>
+          <text class="t-w" x="888" y="114" text-anchor="middle">2,026 years</text>
+          <!-- above -->
+          <line class="stem" x1="78" y1="76" x2="78" y2="96"/>
+          <line class="stem" x1="609" y1="76" x2="609" y2="96"/>
+          <line class="stem" x1="960" y1="76" x2="960" y2="96"/>
+          <text class="t-b" x="40" y="44">First settlements</text><text class="t-s" x="40" y="62">c. HE 500</text>
+          <text class="t-b" x="609" y="44" text-anchor="middle">Great Pyramid</text><text class="t-s" x="609" y="62" text-anchor="middle">c. HE 7440</text>
+          <text class="t-b" x="960" y="44" text-anchor="end">Today</text><text class="t-s" x="960" y="62" text-anchor="end">HE 12026</text>
+          <!-- below -->
+          <line class="stem" x1="553" y1="122" x2="553" y2="142"/>
+          <line class="stem" x1="805" y1="122" x2="805" y2="142"/>
+          <text class="t-b" x="553" y="162" text-anchor="middle">Writing</text><text class="t-s" x="553" y="180" text-anchor="middle">c. HE 6700</text>
+          <text class="t-b" x="805" y="162" text-anchor="middle">Year 1 of the usual calendar</text><text class="t-s" x="805" y="180" text-anchor="middle">HE 10001</text>
+          <!-- dots -->
+          <circle class="dot" cx="78" cy="109" r="6"/>
+          <circle class="dot" cx="553" cy="109" r="6"/>
+          <circle class="dot" cx="609" cy="109" r="6"/>
+          <circle class="dot" cx="805" cy="109" r="6"/>
+          <circle class="dot now" cx="960" cy="109" r="7"/>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i></i>What the Human Era adds</span>
+        <span><i class="n"></i>What the usual calendar counts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap rv">
+    <p class="eyebrow">How it works</p>
+    <h2>Install it once. That is it.</h2>
+    <ol class="steps">
+      <li class="step">
+        <div class="art">
+          <div class="toolbar"><span class="g"></span><span class="u"></span><img src="img/icon-32.png" alt="" width="28" height="28"></div>
+        </div>
+        <div class="txt"><span class="n">01 · INSTALL</span><h3>Add it to your browser</h3><p>One permission, to remember the switch.</p></div>
+      </li>
+      <li class="step">
+        <div class="art">
+          <div class="conv col">
+            <div><span class="a">Nov 16, 2026</span></div>
+            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <div><span class="b">Nov 16, 12026</span></div>
+          </div>
+        </div>
+        <div class="txt"><span class="n">02 · BROWSE</span><h3>Read as usual</h3><p>Dates change as pages load.</p></div>
+      </li>
+      <li class="step">
+        <div class="art">
+          <div class="mini">
+            <div class="row"><span><img src="img/icon-32.png" alt="" width="20" height="20">Year 12,000</span><div class="sw"></div></div>
+            <p><b>7</b> dates updated on this page</p>
+          </div>
+        </div>
+        <div class="txt"><span class="n">03 · SWITCH</span><h3>Turn it off any time</h3><p>The original text comes back at once.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="rules">
+  <div class="wrap rv">
+    <p class="eyebrow">Rules</p>
+    <h2>Years change. Quantities do not.</h2>
+    <div class="rules">
+      <div class="rcard yes">
+        <h3><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Converted</h3>
+        <ul class="chips">
+          <li>Nov 16, 2026<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><em>12026</em></li>
+          <li>2026-11-16<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><em>12026</em></li>
+          <li>© 2026<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><em>12026</em></li>
+          <li>1939–1945<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><em>11939–11945</em></li>
+          <li>the 1990s<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><em>11990s</em></li>
+          <li>in 2030<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><em>12030</em></li>
+        </ul>
+      </div>
+      <div class="rcard no">
+        <h3><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Left alone</h3>
+        <ul class="chips">
+          <li>2000 people</li>
+          <li>$1999</li>
+          <li>Room 2026</li>
+          <li>Flight 1549</li>
+          <li>1500 km</li>
+          <li>1200 BC</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="tiles">
+      <li class="tile"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-lang"/></svg></div><strong>Six languages</strong><div class="langs"><b>EN</b><b>IT</b><b>ES</b><b>FR</b><b>DE</b><b>PT</b></div></li>
+      <li class="tile"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></div><strong>The whole page</strong><span>Scrolling content, shadow DOM, tab titles.</span></li>
+      <li class="tile"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></div><strong>Visual only</strong><span>Forms and code are never touched.</span></li>
+      <li class="tile"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-toggle"/></svg></div><strong>One switch</strong><span>On, off, and a counter.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="privacy">
+  <div class="wrap rv">
+    <div class="priv">
+      <div>
+        <p class="eyebrow">Privacy</p>
+        <h2>It reads the page. It tells no one.</h2>
+        <ul class="plist">
+          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cloudoff"/></svg></span>No network requests</li>
+          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span>One permission</li>
+          <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span>Open source</li>
+        </ul>
+      </div>
+      <div class="code">
+        <div class="top"><div class="dots"><span></span><span></span><span></span></div><em>manifest.json</em></div>
+<pre><span class="c">// everything the extension may do</span>
+{
+  <span class="k">"permissions"</span>: [<span class="s">"storage"</span>],
+  <span class="k">"content_scripts"</span>: [{
+    <span class="k">"matches"</span>: [<span class="s">"&lt;all_urls&gt;"</span>],
+    <span class="k">"js"</span>: [<span class="s">"lexicon.js"</span>, <span class="s">"dates.js"</span>, <span class="s">"content.js"</span>]
+  }]
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="wrap rv">
+    <p class="eyebrow">Install</p>
+    <h2>Get it for your browser.</h2>
+    <div class="installs">
+      <div class="card">
+        <div class="hd"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-window"/></svg></div><div><h3>Chrome</h3><p class="tag">Also Edge, Brave and other Chromium browsers</p></div></div>
+        <div class="go"><a class="store" href="https://chromewebstore.google.com/detail/year-12000/hcdagjkaghgldadpocldjjkildikfnjh" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span><small>Add to</small><b>Chrome</b></span></a><span class="via">Chrome Web Store</span></div>
+      </div>
+      <div class="card">
+        <div class="hd"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg></div><div><h3>Firefox</h3><p class="tag">Version 140 or later</p></div></div>
+        <div class="go"><a class="store" href="https://addons.mozilla.org/en-US/firefox/addon/year-12-000/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span><small>Get for</small><b>Firefox</b></span></a><span class="via">Firefox Add-ons</span></div>
+      </div>
+    </div>
+    <p class="src">Prefer to build it yourself? <a href="https://github.com/c2r0b/year-12000#install">Load it from source</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap rv">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is the Human Era?</summary><p>The Holocene calendar, proposed by Cesare Emiliani in 1993. It adds 10,000 years to the usual year number. Months and days stay the same.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. It is open source under the BSD Zero Clause licence.</p></details>
+      <details><summary>Does it collect data?</summary><p>No. It makes no network requests and stores one setting: on or off.</p></details>
+      <details><summary>It missed a year, or changed a number.</summary><p>The rules would rather miss a year than rewrite a quantity. Report it on GitHub with a short snippet and it becomes a test.</p></details>
+      <details><summary>Is it affiliated with Kurzgesagt?</summary><p>No. It is a fan project and a tribute to their video “A New History for Humanity – The Human Era”. It is not endorsed by Kurzgesagt.</p></details>
+    </div>
+
+    <div class="closing">
+      <img src="img/icon-128.png" alt="" width="64" height="64">
+      <h2>Make the year look as old as it is.</h2>
+      <div class="cta">
+        <a class="store light" href="https://chromewebstore.google.com/detail/year-12000/hcdagjkaghgldadpocldjjkildikfnjh" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span><small>Add to</small><b>Chrome</b></span></a>
+        <a class="store light" href="https://addons.mozilla.org/en-US/firefox/addon/year-12-000/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span><small>Get for</small><b>Firefox</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="img/icon-128.png" alt="" width="28" height="28">Year 12,000</div>
+      <p>A fan tribute to Kurzgesagt – In a Nutshell. Not affiliated with or endorsed by Kurzgesagt.</p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/c2r0b/year-12000">GitHub</a></li>
+      <li><a href="https://github.com/c2r0b/year-12000/blob/main/PRIVACY.md">Privacy</a></li>
+      <li><a href="https://github.com/c2r0b/year-12000/blob/main/LICENSE">0BSD licence</a></li>
+      <li><a href="https://github.com/c2r0b/year-12000/issues">Report a mistake</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
