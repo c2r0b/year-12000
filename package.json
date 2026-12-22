@@ -1,6 +1,6 @@
 {
   "name": "year-12000",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "0BSD",
   "description": "Browser extension that shows every date on the web in the Human Era.",
