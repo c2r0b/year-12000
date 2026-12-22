@@ -6,6 +6,8 @@
 
 **See every date on the web in the Human Era. 2026 becomes 12026.**
 
+[**Website**](https://year12000.c2r0b.ovh/) · [**Chrome Web Store**](https://chromewebstore.google.com/detail/year-12000/hcdagjkaghgldadpocldjjkildikfnjh) · [**Firefox Add-ons**](https://addons.mozilla.org/en-US/firefox/addon/year-12-000/)
+
 [![Tests](https://github.com/c2r0b/year-12000/actions/workflows/tests.yml/badge.svg)](https://github.com/c2r0b/year-12000/actions/workflows/tests.yml)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-0b8fd6)
 ![Chromium browsers](https://img.shields.io/badge/Chromium-Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave-0b8fd6?logo=googlechrome&logoColor=white)
@@ -15,7 +17,7 @@
 [![Licence: 0BSD](https://img.shields.io/badge/licence-0BSD-12924a)](LICENSE)
 ![Human Era](https://img.shields.io/badge/Human%20Era-12%2C026-4fd67a)
 
-[Why](#why) · [Features](#features) · [Install](#install) · [How it works](#how-dates-are-recognised) · [Development](#development)
+[Website](https://year12000.c2r0b.ovh/) · [Why](#why) · [Features](#features) · [Install](#install) · [How it works](#how-dates-are-recognised) · [Development](#development)
 
 </div>
 
@@ -51,7 +53,18 @@ This project is in part a tribute to [Kurzgesagt – In a Nutshell](https://www.
 
 ## Install
 
-The extension is not in the browser stores yet. To load it from source, download or clone this repository, then:
+Get it from the store for your browser:
+
+| Browser | Install |
+| --- | --- |
+| Chrome, Edge, Brave and other Chromium browsers | [Chrome Web Store](https://chromewebstore.google.com/detail/year-12000/hcdagjkaghgldadpocldjjkildikfnjh) |
+| Firefox 140 or later | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/year-12-000/) |
+
+Edge and Brave install from the Chrome Web Store. More about the extension at [year12000.c2r0b.ovh](https://year12000.c2r0b.ovh/).
+
+### From source
+
+To load the extension from source instead, download or clone this repository, then:
 
 **Chrome, Edge, Brave and other Chromium browsers**
 
@@ -168,6 +181,7 @@ Running the workflow by hand from the Actions tab only checks that these credent
 | `popup.*` | The On/Off switch and the counter |
 | `icons/` | `icon.svg` and the PNG sizes rendered from it |
 | `docs/` | README screenshots |
+| `site/` | The landing page at [year12000.c2r0b.ovh](https://year12000.c2r0b.ovh/), deployed to Cloudflare Pages by `.github/workflows/deploy-site.yml` |
 | `scripts/` | Image generation, corpus tools, packaging and publishing |
 | `test/unit/` | Tests for the date rules |
 | `test/corpus/` | Labelled real-world text and its scoring |
